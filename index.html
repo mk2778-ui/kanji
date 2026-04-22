@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JLPT N1 한자 마스터</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>JLPT N1 한자 마스터</h1>
+      <div class="stats">
+        <span>진행률: <strong id="progress-count">0</strong> / 1113</span>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <input type="text" id="search-input" placeholder="한자 검색...">
+      <label class="toggle-switch">
+        <input type="checkbox" id="hide-memorized-toggle">
+        <span class="slider round"></span>
+        <span class="label-text">외운 한자 숨기기</span>
+      </label>
+      <button id="study-mode-btn" class="settings-btn study-btn">📖 집중 학습 모드</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="kanji-grid" class="kanji-grid">
+      <!-- Kanji cards will be injected here by JS -->
+    </div>
+  </main>
+
+
+
+  <div id="study-mode-overlay" class="study-mode-overlay hidden">
+    <button id="close-study-mode" class="close-study-btn">✕ 닫기 (Esc)</button>
+    <div class="study-progress" id="study-progress">1 / 100</div>
+    <div class="study-nav">
+      <button id="study-prev-btn" class="nav-btn">←</button>
+      <div id="study-card-container" class="study-card-container">
+        <!-- Large card injected here -->
+      </div>
+      <button id="study-next-btn" class="nav-btn">→</button>
+    </div>
+    <div class="study-search-container">
+      <input type="text" id="study-search-input" placeholder="번호 또는 한자로 검색 후 이동 (Enter)">
+    </div>
+    <div class="study-help">단축키: [←] 이전, [→] 다음, [Space] 카드 뒤집기</div>
+  </div>
+
+  <script src="kanji_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
